@@ -99,7 +99,7 @@ def decade():
 
 JOYFUL = [
     "Annunciation of Gabriel to Mary",
-    "Visitation of Mary to St. Elizabeth",
+    "Visitation of Mary to Saint Elizabeth",
     "Nativity of Jesus at Bethlehem",
     "Presentation of Jesus at the Temple",
     "Finding of the Child Jesus in the Temple",
