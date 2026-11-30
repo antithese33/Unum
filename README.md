@@ -12,6 +12,7 @@ Features:
 - Saint John Paul II's 20-Decade rosary (using -20)
 - Decade Rosary (ten beads) (using -decade)
 - Oratio Fatimae (using -fatimae)
+- Quiet mode (No audio) (using -quiet)
 
 This project could evolve as I've got some spare time to work on it.
 

@@ -38,6 +38,13 @@ parser.add_argument(
     help="Include the Oratio Fatimae"
 )
 
+parser.add_argument(
+    "-q", "-quiet",
+    dest="quiet",
+    action="store_true",
+    help="No audio, text only"
+)
+
 args = parser.parse_args()
 
 pygame.mixer.init()
@@ -51,11 +58,47 @@ def play(file):
         print(f"Missing audio file: {file}")
         return
 
-    pygame.mixer.music.load(str(path))
-    pygame.mixer.music.play()
+    if args.quiet:
+        sound = pygame.mixer.Sound(str(path))
+        time.sleep(sound.get_length())
+    else:
+        pygame.mixer.music.load(str(path))
+        pygame.mixer.music.play()
 
-    while pygame.mixer.music.get_busy():
-        time.sleep(0.1)
+        while pygame.mixer.music.get_busy():
+            time.sleep(0.1)
+
+JOYFUL = [
+    "Annunciation of Gabriel to Mary",
+    "Visitation of Mary to Saint Elizabeth",
+    "Nativity of Jesus at Bethlehem",
+    "Presentation of Jesus at the Temple",
+    "Finding of the Child Jesus in the Temple",
+]
+
+SORROWFUL = [
+    "Jesus' Agony in the Garden of Gethsemane",
+    "The Scourging at the Pillar",
+    "Crowning with Thorns",
+    "Jesus Carries His Cross to Calvary",
+    "Crucifixion and Death of Jesus",
+]
+
+GLORIOUS = [
+    "Resurrection of Jesus from the Dead",
+    "Ascension of Jesus into Heaven",
+    "The Descent of the Holy Spirit",
+    "Assumption of Mary into Heaven",
+    "Coronation of Mary as Queen of Heaven and Earth",
+]
+
+LUMINOUS = [
+    "Baptism of Jesus in the Jordan",
+    "Miracle at the Wedding Feast of Cana",
+    "Jesus Proclaims the Kingdom of God",
+    "The Transfiguration on Mount Tabor",
+    "Institution of the Eucharist at the Last Supper",
+]
 
 def cross():
     print("\n+ In nomine Patris, et Filii, et Spiritus Sancti. Amen.\n")
@@ -97,38 +140,6 @@ def decade():
     if args.fatimae:
         fatimae()
 
-JOYFUL = [
-    "Annunciation of Gabriel to Mary",
-    "Visitation of Mary to Saint Elizabeth",
-    "Nativity of Jesus at Bethlehem",
-    "Presentation of Jesus at the Temple",
-    "Finding of the Child Jesus in the Temple",
-]
-
-SORROWFUL = [
-    "Jesus' Agony in the Garden of Gethsemane",
-    "The Scourging at the Pillar",
-    "Crowning with Thorns",
-    "Jesus Carries His Cross to Calvary",
-    "Crucifixion and Death of Jesus",
-]
-
-GLORIOUS = [
-    "Resurrection of Jesus from the Dead",
-    "Ascension of Jesus into Heaven",
-    "The Descent of the Holy Spirit",
-    "Assumption of Mary into Heaven",
-    "Coronation of Mary as Queen of Heaven and Earth",
-]
-
-LUMINOUS = [
-    "Baptism of Jesus in the Jordan",
-    "Miracle at the Wedding Feast of Cana",
-    "Jesus Proclaims the Kingdom of God",
-    "The Transfiguration on Mount Tabor",
-    "Institution of the Eucharist at the Last Supper",
-]
-
 def warmup():
     pater()
     ave3()
@@ -142,8 +153,6 @@ def ten():
 def chaplet_with_mysteries(mysteries, chaplet_name):
     print(f"\n- {chaplet_name} Mysteries -\n")
 
-    warmup()
-
     for i, mystery_name in enumerate(mysteries, start=1):
         print(f"— Mystery {i}: {mystery_name}")
         decade()
@@ -152,6 +161,7 @@ if __name__ == "__main__":
 
     cross()
     creed()
+    warmup()
 
     if args.dominican:
         print("Dominican Rosary (15-Decade)\n")
