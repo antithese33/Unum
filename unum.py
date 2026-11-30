@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Unum v0.1
+# Unum v0.2
 
 import argparse
 import time
@@ -7,19 +7,35 @@ from pathlib import Path
 import pygame
 
 parser = argparse.ArgumentParser(
-    description="Rosary recitation"
+    description="Unum - Rosary recitation"
 )
 
 parser.add_argument(
-    "-20",
+    "-decade", "-1",
+    dest="decade",
     action="store_true",
-    help="Expanded devotion (20-Decade) - (Saint John Paul II)"
+    help="Decade Rosary (10 Beads)."
 )
 
 parser.add_argument(
-    "-dominican",
+    "-dom", "-dominican",
+    dest="dominican",
     action="store_true",
-    help="Dominican rosary (15-Decade) - (Joyful, Sorrowful, Glorious only)"
+    help="Dominican rosary (15-Decade) - (Joyful, Sorrowful, Glorious Mysteries)"
+)
+
+parser.add_argument(
+    "-twenty", "-20",
+    dest="twenty",
+    action="store_true",
+    help="Expanded devotion (20-Decade) - Includes Luminous Mysteries"
+)
+
+parser.add_argument(
+    "-fatima", "-fatimae",
+    dest="fatimae",
+    action="store_true",
+    help="Include the Oratio Fatimae"
 )
 
 args = parser.parse_args()
@@ -46,15 +62,15 @@ def cross():
     play("cross.wav")
 
 def creed():
-    print("\nCredo in Deum Patrem omnipotentem,\nCreatorem caeli et terrae.\nEt in Iesum Christum,\nFílium eius unicum,\nDominum nostrum,\nqui conceptus est de Spíritu Sancto,\nnatus ex María Vírgine,\npassus sub Pontio Pilato,\ncrucifíxus,\nmortuus,\net sepultus,\ndescendit ad ínfernos,\ntertia die resurrexit a mortuis,\nascendit ad caelos,\nsedet ad dexteram Dei Patris omnipotentis,\ninde venturus est iudicare vivos et mortuos.\nCredo in Spíritum Sanctum,\nsanctam Ecclesiam catholicam,\nsanctorum communionem,\nremissionem peccatorum,\ncarnis resurrectionem,\nvitam aeternam.\nAmen.\n")
+    print("\nCredo in Deum Patrem omnipoténtem,\nCreatórem cæli et terræ.\nEt in Iesum Christum,\nFílium eius únicum,\nDóminum nostrum,\nqui concéptus est de Spíritu Sancto,\nnatus ex María Vírgine,\npassus sub Póntio Piláto,\ncrucifíxus,\nmórtuus,\net sepúltus,\ndescéndit ad ínfernos,\ntértia die resurréxit a mórtuis,\nascéndit ad cælos,\nsedet ad déxteram Dei Patris omnipoténtis,\ninde ventúrus est iudicáre vivos et mórtuos.\nCredo in Spíritum Sanctum,\nsanctam Ecclésiam cathólicam,\nsanctórum communiónem,\nremissiónem peccatórum,\ncarnis resurrectiónem,\nvitam ætérnam.\nAmen.\n")
     play("creed.wav")
 
 def pater():
-    print("\nPater noster,\nqui es in caelis,\nsanctificetur Nomen Tuum.\nAdveniat regnum Tuum,\nfiat voluntas Tua,\nsicut in caelo et in terra.\nPanem nostrum quotidianum da nobis hodie,\net dimitte nobis debita nostra,\nsicut et nos dimittimus debitoribus nostris,\net ne nos inducas in tentationem,\nsed libera nos a malo.\nAmen.\n")
+    print("\nPater noster,\nqui es in cælis,\nsanctificétur Nomen Tuum.\nAdvéniat regnum Tuum,\nfiat volúntas Tua,\nsicut in cælo et in terra.\nPanem nostrum quotidiánum da nobis hódie,\net dimítte nobis débita nostra,\nsicut et nos dimíttimus debitóribus nostris,\net ne nos indúcas in tentatiónem,\nsed líbera nos a malo.\nAmen.\n")
     play("pater.wav")
 
 def ave():
-    print("\nAve Maria,\ngratia plena,\nDominus tecum;\nBenedicta tu in mulieribus et benedictus fructus ventris tui, Iesus.\nSancta Maria, Mater Dei,\nora pro nobis peccatoribus,\nnunc et in hora mortis nostrae.\nAmen.\n")
+    print("\nAve María,\ngrátia plena,\nDóminus tecum;\nBenedícta tu in muliéribus et benedíctus fructus ventris tui, Iesus.\nSancta María, Mater Dei,\nora pro nobis peccatóribus,\nnunc et in hora mortis nostræ.\nAmen.\n")
     play("ave.wav")
 
 def gloria():
@@ -62,11 +78,11 @@ def gloria():
     play("gloria.wav")
 
 def fatimae():    
-    print("\nO Jesu,\ndimítte nobis debita nostra,\nlibera nos ab igne inferni,\ndeduc in caelum omnes animas,\npraesertim illas quae maxime indigent,\nmisericordia tua.\n")
+    print("\nO Iesu,\ndimítte nobis debita nostra,\nlibera nos ab igne inferni,\ndeduc in caelum omnes animas,\npraesertim illas quae maxime indigent,\nmisericordia tua.\n")
     play("fatimae.wav")
 
 def salve():
-    print("\nSalve, Regina, Mater misericordiae,\nvita, dulcedo, et spes nostra, salve.\nad te clamamus exsules filii Hevae,\nad te suspiramus, gementes et flentes\nin hac lacrimarum valle.\nEia, ergo, advocata nostra, illos tuos\nmisericordes oculos ad nos converte;\net Iesum, benedictum fructum ventris tui,\nnobis post hoc exsilium ostende.\nO clemens, O pia, O dulcis Virgo Maria.\n")
+    print("\nSalve, Regína, Máter misericórdiæ,\nvíta, dulcédo, et spes nóstra, sálve.\nad te clamámus éxules fílii Hévæ,\nad te suspirámus, geméntes et flentes\nin hac lacrimárum válle.\nEia, ergo, Advocáta nóstra, íllos túos\nmisericórdes óculos ad nos convérte;\net Iésum, benedíctum frúctum véntris túi,\nnóbis post hoc exsílium osténde.\nO clémens, O pía, O dúlcis Vírgo María.\n")
     play("salve.wav")
 
 def ave3():
@@ -74,73 +90,85 @@ def ave3():
         ave()
 
 def decade():
+    pater()
     for _ in range(10):
         ave()
+    gloria()
+    if args.fatimae:
+        fatimae()
 
 JOYFUL = [
-    "1 - Annunciation of Gabriel to Mary",
-    "2 - Visitation of Mary to St. Elizabeth",
-    "3 - Nativity of Jesus at Bethlehem",
-    "4 - Presentation of Jesus at the Temple",
-    "5 - Finding of the Child Jesus in the Temple",
+    "Annunciation of Gabriel to Mary",
+    "Visitation of Mary to St. Elizabeth",
+    "Nativity of Jesus at Bethlehem",
+    "Presentation of Jesus at the Temple",
+    "Finding of the Child Jesus in the Temple",
 ]
 
 SORROWFUL = [
-    "1 - Jesus' Agony in the Garden of Gethsemane",
-    "2 - The Scourging at the Pillar",
-    "3 - Crowning with Thorns",
-    "4 - Jesus Carries His Cross to Calvary",
-    "5 - Crucifixion and Death of Jesus",
+    "Jesus' Agony in the Garden of Gethsemane",
+    "The Scourging at the Pillar",
+    "Crowning with Thorns",
+    "Jesus Carries His Cross to Calvary",
+    "Crucifixion and Death of Jesus",
 ]
 
 GLORIOUS = [
-    "1 - Resurrection of Jesus from the Dead",
-    "2 - Ascension of Jesus into Heaven",
-    "3 - The Descent of the Holy Spirit",
-    "4 - Assumption of Mary into Heaven",
-    "5 - Coronation of Mary as Queen of Heaven and Earth",
+    "Resurrection of Jesus from the Dead",
+    "Ascension of Jesus into Heaven",
+    "The Descent of the Holy Spirit",
+    "Assumption of Mary into Heaven",
+    "Coronation of Mary as Queen of Heaven and Earth",
 ]
 
 LUMINOUS = [
-    "1 - Baptism of Jesus in the Jordan",
-    "2 - Miracle at the Wedding Feast of Cana",
-    "3 - Jesus Proclaims the Kingdom of God",
-    "4 - The Transfiguration on Mount Tabor",
-    "5 - Institution of the Eucharist at the Last Supper",
+    "Baptism of Jesus in the Jordan",
+    "Miracle at the Wedding Feast of Cana",
+    "Jesus Proclaims the Kingdom of God",
+    "The Transfiguration on Mount Tabor",
+    "Institution of the Eucharist at the Last Supper",
 ]
 
-def chaplet_with_mysteries(mysteries, chaplet_name):
-    print(f"\n- {chaplet_name} Mysteries -\n")
-
-    creed()
+def warmup():
     pater()
     ave3()
     gloria()
 
+def ten():
+    warmup()
+    decade()
+
+
+def chaplet_with_mysteries(mysteries, chaplet_name):
+    print(f"\n- {chaplet_name} Mysteries -\n")
+
+    warmup()
+
     for i, mystery_name in enumerate(mysteries, start=1):
         print(f"— Mystery {i}: {mystery_name}")
-        pater()
         decade()
-        gloria()
 
 if __name__ == "__main__":
 
     cross()
+    creed()
 
     if args.dominican:
-        if args.dominican:
-            print(">>> Dominican Rosary (15-Decade)\n")
-            chaplet_with_mysteries(JOYFUL, "Joyful")
-            chaplet_with_mysteries(SORROWFUL, "Sorrowful")
-            chaplet_with_mysteries(GLORIOUS, "Glorious")
-        else:
-            print(">>> Expanded Rosary (20-Decade)\n")
-            chaplet_with_mysteries(JOYFUL, "Joyful")
-            chaplet_with_mysteries(SORROWFUL, "Sorrowful")
-            chaplet_with_mysteries(GLORIOUS, "Glorious")
-            chaplet_with_mysteries(LUMINOUS, "Luminous")
-    else:
-        print("- Single Chaplet\n")
+        print("Dominican Rosary (15-Decade)\n")
         chaplet_with_mysteries(JOYFUL, "Joyful")
+        chaplet_with_mysteries(SORROWFUL, "Sorrowful")
+        chaplet_with_mysteries(GLORIOUS, "Glorious")
+    elif args.twenty:
+        print("Expanded Rosary (20-Decade)\n")
+        chaplet_with_mysteries(JOYFUL, "Joyful")
+        chaplet_with_mysteries(SORROWFUL, "Sorrowful")
+        chaplet_with_mysteries(GLORIOUS, "Glorious")
+        chaplet_with_mysteries(LUMINOUS, "Luminous")
+    elif args.decade:
+        print("Decade Rosary\n")
+        ten()
+    else:
+        ten()
 
+    salve()
     cross()
